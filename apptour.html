@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>In-App Tour Stylish Example (Custom Tooltip)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/introjs.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(120deg, #e0e7ff 0%, #f3e8ff 100%);
+      margin: 0;
+      min-height: 100vh;
+      color: #2d2d50;
+    }
+    .container {
+      max-width: 520px;
+      margin: 60px auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 32px 0 rgba(80,80,180,0.10), 0 1.5px 4px 0 rgba(80,80,180,0.10);
+      padding: 36px 32px 32px 32px;
+    }
+    h2 {
+      margin-top: 0;
+      color: #6246ea;
+      font-weight: bold;
+      font-size: 2rem;
+    }
+    #startTourBtn {
+      display: inline-block;
+      background: linear-gradient(90deg, #6246ea 60%, #94a1ff 100%);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 12px 30px;
+      margin-bottom: 24px;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px 0 rgba(98,70,234,0.08);
+    }
+    #startTourBtn:hover {
+      background: linear-gradient(90deg, #7c3aed 60%, #94a1ff 100%);
+      box-shadow: 0 4px 20px 0 rgba(98,70,234,0.16);
+    }
+    .feature {
+      margin: 18px 0;
+      padding: 18px 20px;
+      background: #f6f8ff;
+      border-radius: 12px;
+      border: 1.2px solid #e3e5ee;
+      box-shadow: 0 1px 8px 0 rgba(146,181,246,0.03);
+      position: relative;
+      transition: box-shadow 0.18s;
+    }
+    .feature strong {
+      color: #392d69;
+      font-size: 1.1rem;
+    }
+    #settingsBtn {
+      background: #6246ea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      padding: 8px 22px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px 0 rgba(98,70,234,0.09);
+    }
+    #settingsBtn:hover {
+      background: #7c3aed;
+      box-shadow: 0 4px 20px 0 rgba(98,70,234,0.14);
+    }
+    /* Custom style for Intro.js tooltip */
+    .introjs-tooltip {
+      background: linear-gradient(135deg, #e0e7ff 60%, #f3e8ff 100%) !important;
+      color: #392d69 !important;
+      border: 2px solid #7c3aed !important;
+      border-radius: 14px !important;
+      font-size: 1.05rem !important;
+      box-shadow: 0 9px 30px 0 rgba(98,70,234,0.13) !important;
+      padding: 22px 20px !important;
+    }
+    .introjs-helperNumberLayer {
+      background: #6246ea !important;
+      color: #fff !important;
+      border-radius: 50% !important;
+      box-shadow: 0 2px 8px 0 rgba(98,70,234,0.15) !important;
+    }
+    .introjs-tooltip-title {
+      color: #7c3aed !important;
+      font-weight: bold !important;
+      font-size: 1.18rem !important;
+      margin-bottom: 8px !important;
+    }
+    /* Optional smoother buttons in tooltip */
+    .introjs-button {
+      border-radius: 7px !important;
+      background: #6246ea !important;
+      color: #fff !important;
+      font-weight: 600 !important;
+      border: none !important;
+      font-size: 1rem !important;
+      padding: 7px 20px !important;
+      margin: 0 3px !important;
+    }
+    .introjs-button:hover {
+      background: #7c3aed !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome to My SaaS System!</h2>
+    <button id="startTourBtn">🚀 Start Tour</button>
+
+    <!-- Only these elements are highlighted in the tour -->
+
+    <div class="feature"
+      data-intro="<b style='color:#6246ea;font-size:1.08rem;'>📊 Dashboard</b><br>
+      <span style='color:#222;'>This is your personalized dashboard. Quickly check your latest stats and performance here.</span>">
+      <strong>Dashboard</strong>
+      <p>Summary of your stats and activities.</p>
+    </div>
+
+    <div class="feature">
+      <strong>Settings</strong>
+      <p>Change your account, preferences, and more.</p>
+      <button id="settingsBtn"
+        data-intro="<b style='color:#7c3aed;font-size:1.08rem;'>⚙️ Settings Panel</b><br>
+        <span style='color:#222;'>Click here to adjust your preferences and account info.</span>">
+        Settings Button
+      </button>
+    </div>
+
+    <div class="feature">
+      <strong>Help Section</strong>
+      <p>Find guides or contact us anytime.</p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/intro.min.js"></script>
+  <script>
+    document.getElementById('startTourBtn').onclick = function() {
+      // Enable HTML in tooltips for styled messages
+      introJs().setOptions({
+        tooltipClass: 'customTooltip',
+        // Uncomment below if you want to define steps manually
+        // steps: [
+        //   { 
+        //     element: document.querySelector('[data-intro]'),
+        //     intro: document.querySelector('[data-intro]').getAttribute('data-intro')
+        //   },
+        //   {
+        //     element: document.querySelector('#settingsBtn'),
+        //     intro: document.querySelector('#settingsBtn').getAttribute('data-intro')
+        //   }
+        // ]
+      }).start();
+    };
+  </script>
+</body>
+</html>
